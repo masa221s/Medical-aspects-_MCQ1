@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical SLP &amp; Medical Ethics — Interactive Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4F9;
+    --surface:#FFFFFF;
+    --ink:#2E2437;
+    --muted:#6E6478;
+    --plum:#5B4A6B;
+    --plum-dark:#3E3049;
+    --plum-soft:#EDE6F1;
+    --plum-soft2:#F3EDF7;
+    --border:#E2D9E8;
+    --accent:#8E6E9E;
+    --good:#3F7D63;
+    --good-bg:#EEF6F1;
+    --good-bd:#C7E0D3;
+    --bad:#A2536A;
+    --bad-bg:#FBF0F3;
+    --bad-bd:#EBCBD4;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(70,50,90,.06), 0 6px 18px rgba(70,50,90,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .ic{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ic.sm{width:16px;height:16px}
+
+  /* ============ HERO ============ */
+  .hero{
+    background:linear-gradient(165deg,#3E3049 0%,#514160 45%,#65527A 100%);
+    color:#F4EFF7;
+    padding:44px 20px 54px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -120px -160px auto;
+    width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(180,155,200,.22),transparent 70%);
+  }
+  .hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:1}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    color:#EADFF2;
+    padding:6px 14px;border-radius:999px;
+    font-size:.82rem;letter-spacing:.3px;font-weight:500;
+  }
+  .hero h1{margin:18px 0 8px;font-size:clamp(1.5rem,4vw,2.15rem);font-weight:700;line-height:1.4}
+  .hero .sub{margin:0;color:#CFC2DA;font-size:1rem;max-width:640px}
+
+  .style-card{
+    margin-top:26px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .style-card h2{
+    display:flex;align-items:center;gap:9px;
+    margin:0 0 12px;font-size:1.02rem;font-weight:700;color:#F4EFF7;
+  }
+  .style-card ul{margin:0;padding-inline-start:20px;color:#D8CDE2;font-size:.94rem}
+  .style-card li{margin-bottom:7px}
+  .style-card li:last-child{margin-bottom:0}
+  .style-card b{color:#FFF}
+
+  /* ============ STICKY BAR ============ */
+  .bar{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 2px 12px rgba(70,50,90,.05);
+  }
+  .bar-inner{
+    max-width:900px;margin:0 auto;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:10px 16px;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--plum-soft);
+    color:var(--plum);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:6px 12px;
+    font-size:.86rem;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .chip .lbl{font-weight:500;color:var(--muted);font-size:.78rem}
+  .chip.ok{background:var(--good-bg);color:var(--good);border-color:var(--good-bd)}
+  .chip.no{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-bd)}
+  .spacer{flex:1 1 auto}
+  .btn-restart{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--plum);color:#fff;border:0;
+    border-radius:10px;padding:8px 14px;
+    font:inherit;font-size:.85rem;font-weight:700;
+    cursor:pointer;transition:.18s;
+  }
+  .btn-restart:hover{background:var(--plum-dark)}
+  .progress-line{height:3px;background:var(--plum-soft);overflow:hidden}
+  .progress-line > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E6E9E,#5B4A6B);transition:width .35s ease}
+
+  /* ============ QUIZ ============ */
+  main{max-width:900px;margin:0 auto;padding:26px 16px 10px}
+  .section-title{
+    display:flex;align-items:center;gap:10px;
+    font-size:1.05rem;font-weight:700;color:var(--plum-dark);
+    margin:6px 0 18px;
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:var(--shadow);
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .card.answered{border-color:#D6C9DF}
+  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .num{
+    display:inline-grid;place-items:center;
+    min-width:32px;height:32px;padding:0 8px;
+    border-radius:9px;
+    background:linear-gradient(150deg,#5B4A6B,#7A648C);
+    color:#fff;font-size:.85rem;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .tag{
+    font-size:.73rem;font-weight:500;color:var(--muted);
+    background:var(--plum-soft2);
+    border:1px solid var(--border);
+    padding:3px 10px;border-radius:999px;
+  }
+  .qtext{margin:0 0 16px;font-size:1rem;font-weight:500;line-height:1.85;color:var(--ink)}
+
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;
+    width:100%;text-align:start;
+    background:#FBF9FC;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:11px 14px;
+    font:inherit;font-size:.95rem;color:inherit;
+    cursor:pointer;
+    transition:background .16s,border-color .16s,transform .12s;
+  }
+  .opt:hover:not(:disabled){background:var(--plum-soft2);border-color:#CBB9D7}
+  .opt:active:not(:disabled){transform:scale(.995)}
+  .opt:disabled{cursor:default}
+  .opt .letter{
+    flex:0 0 26px;height:26px;margin-top:2px;
+    display:grid;place-items:center;
+    border-radius:8px;
+    background:var(--plum-soft);color:var(--plum);
+    font-size:.8rem;font-weight:700;
+    transition:.16s;
+  }
+  .opt .otext{flex:1 1 auto;line-height:1.7}
+  .opt.correct{background:var(--good-bg);border-color:var(--good-bd)}
+  .opt.correct .letter{background:#CFE6DA;color:#2F6B52}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad-bd)}
+  .opt.wrong .letter{background:#F0CDD6;color:#8A3F55}
+
+  .fb{margin-top:16px;border-radius:12px;padding:14px 16px;border:1px solid;animation:fade .3s ease}
+  .fb[hidden]{display:none}
+  .fb.ok{background:var(--good-bg);border-color:var(--good-bd)}
+  .fb.no{background:var(--bad-bg);border-color:var(--bad-bd)}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .fb-head{
+    display:flex;align-items:flex-start;gap:9px;
+    font-weight:700;font-size:.95rem;margin-bottom:10px;
+  }
+  .fb.ok .fb-head{color:var(--good)}
+  .fb.no .fb-head{color:var(--bad)}
+  .fb-body p{margin:0 0 8px;font-size:.9rem;color:#4A3F55;line-height:1.8}
+  .fb-body p:last-child{margin-bottom:0}
+  .fb-body b{
+    display:inline-block;
+    font-size:.68rem;letter-spacing:.6px;
+    background:rgba(91,74,107,.12);
+    color:var(--plum);
+    padding:1px 7px;border-radius:6px;
+    margin-inline-end:6px;
+  }
+  .fb-body .en{direction:ltr;text-align:left;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+
+  /* ============ RESULT ============ */
+  .result{
+    background:linear-gradient(160deg,#4A3B52,#5E4C6B);
+    color:#F4EFF7;
+    border-radius:20px;
+    padding:30px 26px;
+    margin:26px 0 10px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(70,50,90,.18);
+    animation:fade .4s ease;
+  }
+  .result[hidden]{display:none}
+  .result .r-ic{
+    width:56px;height:56px;border-radius:50%;
+    display:grid;place-items:center;margin:0 auto 14px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  }
+  .result .r-ic .ic{width:26px;height:26px;stroke-width:1.6}
+  .result h2{margin:0 0 6px;font-size:1.25rem;font-weight:700}
+  .result .grade{font-size:3rem;font-weight:700;line-height:1.1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+  .result .grade small{font-size:1.1rem;font-weight:500;opacity:.75}
+  .result .r-sub{color:#CFC2DA;font-size:.9rem;margin:0 0 18px}
+  .r-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .r-stat{
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:12px;
+    padding:10px 18px;min-width:96px;
+  }
+  .r-stat b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+  .r-stat span{font-size:.76rem;color:#CFC2DA}
+  .result .btn-restart{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26)}
+  .result .btn-restart:hover{background:rgba(255,255,255,.26)}
+
+  /* ============ SUMMARY ============ */
+  .summary{
+    max-width:900px;margin:20px auto 0;padding:0 16px 60px;
+  }
+  .summary-box{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:26px 24px;
+    box-shadow:var(--shadow);
+  }
+  .summary-box > h2{
+    display:flex;align-items:center;gap:10px;
+    margin:0 0 6px;font-size:1.12rem;font-weight:700;color:var(--plum-dark);
+  }
+  .summary-box .lead{margin:0 0 18px;color:var(--muted);font-size:.9rem}
+  .facts{list-style:none;margin:0;padding:0;counter-reset:f}
+  .facts li{
+    counter-increment:f;
+    position:relative;
+    padding:11px 44px 11px 0;
+    border-bottom:1px dashed var(--border);
+    font-size:.92rem;line-height:1.8;
+  }
+  .facts li:last-child{border-bottom:0}
+  .facts li::before{
+    content:counter(f);
+    position:absolute;inset-inline-start:0;top:11px;
+    width:26px;height:26px;border-radius:8px;
+    display:grid;place-items:center;
+    background:var(--plum-soft);color:var(--plum);
+    font-size:.76rem;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .facts b{color:var(--plum-dark)}
+  .facts .hl{background:linear-gradient(transparent 62%,#E4D6EE 62%);padding:0 2px}
+
+  footer{
+    text-align:center;padding:0 16px 40px;
+    color:var(--muted);font-size:.8rem;
+  }
+  @media(max-width:640px){
+    .hero{padding:34px 16px 42px}
+    .card{padding:16px 15px}
+    .opt{font-size:.9rem;padding:10px 12px}
+    .chip{font-size:.78rem;padding:5px 9px}
+    .chip .lbl{display:none}
+    .facts li{padding-inline-start:38px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== ICONS ===== -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.2 17.3 4 12.1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7 11M17 6h3v1.5A3.5 3.5 0 0 1 17 11"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2"/><path d="M21 3.5V9h-5.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21.5h3"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8V17h7.6v-2.7A6.5 6.5 0 0 0 12 2.5z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16.5V11M12 7.8h.01"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l3.5-4 3 2.5L20 6.5"/></symbol>
+</svg>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">
+      <svg class="ic sm"><use href="#i-book"/></svg>
+      Medical SLP &amp; Medical Ethics — 60 MCQs
+    </span>
+    <h1>اختبار محاكاة تفاعلي — أسئلة اختيار من متعدد</h1>
+    <p class="sub">
+      Chapter 1: The Scope of Medical SLP &nbsp;·&nbsp; Chapter 2: Medical Ethics and the SLP
+    </p>
+
+    <div class="style-card">
+      <h2><svg class="ic"><use href="#i-info"/></svg> ملاحظات على أسلوب الدكتور في الأسئلة</h2>
+      <ul>
+        <li>كل سؤال فيه <b>٥ خيارات</b>، والسؤال <b>قصير ومباشر</b>، والمشتتات من نفس المجال.</li>
+        <li>أنواع الأسئلة: <b>تعريف وتصنيف</b>، وأسئلة <b>«except / NOT»</b>، وأسئلة <b>True/False</b>.</li>
+        <li>في الأخلاقيات ركّز على <b>barriers to ethical decision making</b>: الجواب كان <b>Acting self-defensively</b>، وخيار «Clarity and access to information» كان غلط لأنه <b>عامل وقاية</b> مش عائق.</li>
+        <li>ركّز كمان على <b>معاني المبادئ</b> (Autonomy / Beneficence / Nonmaleficence / Justice / Veracity / Confidentiality / Fidelity).</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ===== STICKY BAR ===== -->
+<div class="bar">
+  <div class="bar-inner">
+    <span class="chip"><svg class="ic sm"><use href="#i-clock"/></svg><span class="lbl">الوقت</span><span id="timer">00:00</span></span>
+    <span class="chip ok"><svg class="ic sm"><use href="#i-check"/></svg><span class="lbl">صح</span><span id="cnt-ok">0</span></span>
+    <span class="chip no"><svg class="ic sm"><use href="#i-x"/></svg><span class="lbl">خطأ</span><span id="cnt-no">0</span></span>
+    <span class="chip"><svg class="ic sm"><use href="#i-list"/></svg><span class="lbl">تم حل</span><span id="cnt-done">0</span> / <span id="cnt-total">60</span></span>
+    <span class="spacer"></span>
+    <button class="btn-restart" id="restart">
+      <svg class="ic sm"><use href="#i-refresh"/></svg> إعادة
+    </button>
+  </div>
+  <div class="progress-line"><i id="prog"></i></div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<main>
+  <div class="section-title">
+    <svg class="ic"><use href="#i-list"/></svg>
+    الأسئلة — الترتيب والخيارات عشوائية في كل مرة
+  </div>
+  <div id="quiz"></div>
+  <div class="result" id="result" hidden></div>
+</main>
+
+<!-- ===== SUMMARY ===== -->
+<section class="summary">
+  <div class="summary-box">
+    <h2><svg class="ic"><use href="#i-bulb"/></svg> بطاقة التثبيت السريعة — آخر ٥ دقائق مراجعة</h2>
+    <p class="lead">كل النقاط اللي ركّز عليها الدكتور، مضغوطة في قائمة واحدة.</p>
+    <ol class="facts">
+      <li><b>الرأي الأول (First view):</b> الممارسة «الطبية» فئة مستقلة = أنشطة <span class="hl">تأثر على الحالة الطبية للمريض أو تتأثر بها</span> — وردت في <b>مراجعة 2000</b> لـ ASHA Scope of Practice.</li>
+      <li><b>الرأي الثاني (Second view):</b> كل الـ SLP طبي لأن أساس فهم التواصل واضطراباته هو <b>التفاعل بين العلوم الفيزيائية والبيولوجية والسلوكية</b>.</li>
+      <li><b>موقف المؤلفين:</b> <span class="hl">compromise</span> بين الرأيين — «medical SLP» عندهم أسلوب رعاية مش مكان معيّن.</li>
+      <li><b>الزوايا الثلاث:</b> <b>Where</b> (continuum of care) · <b>Who</b> (specialists &amp; subspecialists) · <b>How &amp; What</b> (procedures &amp; competencies).</li>
+      <li><b>الأماكن:</b> مراكز جامعية، مستشفيات مجتمع، عيادات خارجية، subacute، تأهيل، رعاية منزلية، دور رعاية، hospice — <span class="hl">المدارس ليست منها</span>.</li>
+      <li><b>Acute care = consultative</b> (تغيّرات سريعة) &nbsp;·&nbsp; <b>Chronic care = rehabilitative</b> (تقوية التواصل الوظيفي).</li>
+      <li><b>Subspecialization:</b> neurogenic · voice · swallowing · tracheostomy/ventilator · pediatric — <span class="hl">العظام (orthopedic) ليست منها</span>.</li>
+      <li><b>مجلس التخصص الجديد = Swallowing</b> &nbsp;·&nbsp; <b>ANCDS</b> = اضطرابات التواصل العصبية (أطفال أو بالغين).</li>
+      <li><b>أرقام ASHA 2002:</b> <b>31%</b> dysphagia · <b>66%</b> تحويلات AAC · <b>69%</b> صعوبة توظيف · <b>45%</b> تدريب طلاب/fellows · <b>أقل من 2%</b> مساعدين.</li>
+      <li><b>Consultative practice:</b> تدخلات <b>مكثفة قصيرة المدى</b> + التركيز على <b>الإجابة عن referral question</b> مش بروتوكولات ثابتة.</li>
+      <li><b>Turf conflicts</b> تزيد لما البيئة تطلب <span class="hl">تقليل استخدام الموارد</span> &nbsp;·&nbsp; <b>Capitation</b> = تمويل جديد بعد الـ fee-for-service.</li>
+      <li><b>الاقتراح الأول للبقاء:</b> <b>Continuing education</b> &nbsp;·&nbsp; <b>CARF &amp; JCAHO</b> = <b>accrediting bodies</b> &nbsp;·&nbsp; النمو المتوقع في <b>preventive care + consultation + primary care</b>.</li>
+      <li><b>المبادئ الأربعة:</b> Autonomy · Beneficence · Nonmaleficence · Justice &nbsp;+&nbsp; <b>الثلاثة الإضافية:</b> Veracity · Confidentiality · Fidelity (٤ + ٣ = ٧).</li>
+      <li><b>Paternalism</b> = Beneficence تتغلب على Autonomy &nbsp;·&nbsp; مريض يرفض PEG = <b>Autonomy تتغلب على Beneficence</b> &nbsp;·&nbsp; <b>Diminished competence = diminished autonomy</b>.</li>
+      <li><b>Nonmaleficence</b> = عدم إيقاع الأذى، وواجبها <b>أشد</b> من واجب تقديم الفائدة &nbsp;·&nbsp; الأكل بالفم مع dysphagia = خطر <b>aspiration + dehydration + malnutrition</b>.</li>
+      <li><b>نظريات العدالة:</b> Egalitarian = <b>equal access</b> · Libertarian = <b>fair procedures</b> · Utilitarian = <b>maximize public good</b> (عدد الجلسات حسب الشدة والتوقع).</li>
+      <li><b>عوائق القرار الأخلاقي (٤):</b> عدم الالتزام بالمبادئ (الأشيع = <b>رفض مريض يطالب بالاستقلالية</b>) · سياسات/قوانين صارمة · فشل تواصل الفريق (الملف الطبي وسيلة اصطناعية) · <b>التصرف الدفاعي خوفاً من اللوم</b>.</li>
+      <li><b>مهم جداً:</b> <span class="hl">«Clarity and access to information» ليست عائقاً</span> — هي عامل <b>وقاية</b> من المعضلات الأخلاقية.</li>
+      <li><b>مجالات العجز الوظيفي:</b> <b>communication deficits + swallowing disorders</b> — وهما أكثر مجالين تظهر فيهما المعضلات الأخلاقية.</li>
+      <li><b>Confidentiality صعبة التطبيق</b> لأن <b>ناس كثير يوصلون للملف</b>، والملف ما يوضح شو بده المريض يظل سري.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>تم تصميم الموقع بواسطة ماسه المحاسنة.</footer>
+
+<script>
+/* =========================================================
+   بيانات الأسئلة
+   ========================================================= */
+const DATA = [
+{part:"Part 1 · Scope of Medical SLP",
+ q:"When SLPs study the physical processes, causes, signs and symptoms, and underlying disease processes of communication disorders, they are using models and tools developed in:",
+ opts:["Educational psychology and classroom research","Linguistics and the study of language rules","The medical sciences and the study of disease","Business administration and health economics","Sociology and the study of group behavior"],
+ ans:2,
+ en:"Studying physical processes, causes, signs/symptoms and disease processes uses models and tools from the medical sciences — the same disease model used in dentistry, optometry, psychology, etc.",
+ ar:"لما ندرس العمليات الفيزيائية والأسباب والأعراض والعمليات المرضية، فإحنا بنستخدم نماذج وأدوات من العلوم الطبية، نفس نموذج المرض عند باقي التخصصات الصحية."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"The FIRST view of medical speech-language pathology proposes that «medical» practice is a distinct category that includes activities that:",
+ opts:["Take place only inside hospital buildings","Impact the patient's medical status or are impacted by it","Concern accent, style, and other non-clinical differences","Are limited to surgery and pharmaceutical treatment","Are directed only toward school and workplace needs"],
+ ans:1,
+ en:"First view: a distinct category of information and clinical activities that impact a patient's medical status or are impacted by the medical condition. The term «medical» separates it from educational/developmental practice.",
+ ar:"الرأي الأول: الممارسة «الطبية» فئة مستقلة، وهي الأنشطة اللي بتأثر على الحالة الطبية للمريض أو بتتأثر فيها، وكلمة medical بتفرقها عن الجانب التعليمي والنمائي."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"The first view of medical SLP was highlighted in:",
+ opts:["ASHA's Code of Ethics (2003)","The ASHA 2002 health care survey","The Standards for the Certificate of Clinical Competence","The 2000 revision of the ASHA Scope of Practice","The ANCDS specialty certification program"],
+ ans:3,
+ en:"The first view appears in the 2000 revision of ASHA's Scope of Practice, which explained communication enhancement in the «absence of known diseases or impairments.»",
+ ar:"الرأي الأول انذكر في نسخة 2000 المعدّلة من ASHA Scope of Practice. الرأي الأول = سنة 2000."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"The SECOND view states that all speech-language pathology is medical because the bases of human communication and its disorders are found in:",
+ opts:["The rules of language and grammar only","The interplay among physical, biologic, and behavioral sciences","The policies of insurance companies and hospitals","The educational goals of schools and workplaces","The standards set by accrediting organizations"],
+ ans:1,
+ en:"Second view: all SLP is medical because the understanding of communication and its disorders rests on the interplay among the physical, biologic, and behavioral sciences, whatever the setting.",
+ ar:"الرأي الثاني: كل ممارسة SLP طبية لأن أساس فهم التواصل واضطراباته هو التفاعل بين العلوم الفيزيائية والبيولوجية والسلوكية."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Which statement best describes the authors' own position on medical versus nonmedical SLP?",
+ opts:["They fully support the first view only","They fully support the second view only","They reject the term «medical» entirely","They divide the field into two professions","They offer a compromise between the two views"],
+ ans:4,
+ en:"The authors take a compromise and use «medical SLP» for a specific approach to patient care, not necessarily tied to a setting.",
+ ar:"المؤلفين اختاروا موقف وسط (compromise) بين الرأيين، ومصطلح medical SLP عندهم يعني أسلوب رعاية مش مكان معيّن."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"The three viewpoints used to define medical SLP are:",
+ opts:["Why, when, and how often it is provided","Who pays, who refers, and who supervises","Where it is practiced, who delivers it, and what is done","Which patients, which diseases, and which drugs","Where it is taught, who studies it, and who funds it"],
+ ans:2,
+ en:"(1) WHERE it is practiced (continuum of care); (2) WHO delivers it (specialists and subspecialists); (3) HOW and WHAT services are performed (procedures and competencies).",
+ ar:"أين (continuum of care)، مين (specialists & subspecialists)، كيف وشو (procedures & competencies). المعادلة: Where / Who / How-What."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Which of the following is NOT a setting in the continuum of care for medical SLP described in the chapter?",
+ opts:["Hospice","Nursing home","Subacute care facility","Elementary school classroom","University medical center"],
+ ans:3,
+ en:"Listed settings: university medical centers, community hospitals, outpatient clinics, subacute care, rehabilitation settings, home care, nursing homes, and hospices. Schools are not listed.",
+ ar:"الأماكن المذكورة: مراكز جامعية، مستشفيات المجتمع، عيادات خارجية، subacute، تأهيل، رعاية منزلية، دور رعاية، وhospice. المدارس مش مذكورة."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"In acute care settings, the SLP's focus of management is primarily:",
+ opts:["Consultative","Rehabilitative","Educational","Vocational","Preventive"],
+ ans:0,
+ en:"In acute care the clinician must be attuned to rapid changes in communication, swallowing and medical status, so management is primarily consultative.",
+ ar:"في الرعاية الحادة (acute) في تغيّرات سريعة بالحالة، فالتركيز استشاري (consultative)."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"In chronic care environments, speech-language pathologists mainly work to:",
+ opts:["React to rapid changes in medical status","Answer a physician's referral question within days","Strengthen functional communication in stable patients","Plan discharge for patients with very short stays","Replace the physician's medical management"],
+ ans:2,
+ en:"In chronic care, disease processes are relatively stable, so SLPs strengthen functional communication; interventions are rehabilitative or monitoring in nature.",
+ ar:"في الرعاية المزمنة المرض مستقر نسبياً، فالهدف تقوية التواصل الوظيفي (تدخلات تأهيلية أو متابعة)."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Subspecialization in medical SLP follows which model?",
+ opts:["The educational model of school-based services","The medical model of specialty, then subspecialty","The business model of product-line management","The research model of university laboratories","The consumer model of self-referred services"],
+ ans:1,
+ en:"It follows the medical model: physicians pick a specialty (neurology or otolaryngology) and then seek a subspecialty (laryngology or electrophysiology).",
+ ar:"بيتبع النموذج الطبي: تخصص (أعصاب أو أنف وأذن وحنجرة) ثم تخصص فرعي (laryngology أو electrophysiology)."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Which of the following is NOT listed as an area of subspecialization in medical SLP?",
+ opts:["Voice disorders","Swallowing disorders","Neurogenic communication disorders","Tracheostomy/ventilator-dependent patients","Orthopedic joint rehabilitation"],
+ ans:4,
+ en:"Developed areas: neurogenic communication disorders, voice, swallowing, tracheostomy/ventilator-dependent patients, and pediatric areas.",
+ ar:"المجالات: neurogenic، voice، swallowing، tracheostomy/ventilator، وأطفال. العظام مش منها."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"The new specialty board established under ASHA's specialty recognition process concerns:",
+ opts:["Voice and resonance disorders","Fluency disorders","Augmentative communication","Swallowing and its disorders","Language disorders in children"],
+ ans:3,
+ en:"The new specialty board, with recognition criteria set by ASHA, is for swallowing and its disorders, which is of particular interest in medical settings.",
+ ar:"مجلس التخصص الجديد عند ASHA هو للبلع واضطراباته (swallowing)."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"ANCDS (Academy of Neurologic Communication Disorders and Sciences) established a specialty certification program for practitioners who work with:",
+ opts:["Adults with acquired hearing impairments","Children with developmental articulation disorders","Adults or children with neurologic communication disorders","Patients with voice disorders after laryngeal surgery","Infants with feeding problems in intensive care"],
+ ans:2,
+ en:"ANCDS validated a specialty certification for practitioners who work with adults or children with neurologically based communication disorders.",
+ ar:"ANCDS برنامج شهادة تخصص لمن يعالج بالغين أو أطفال عندهم اضطرابات تواصل ناتجة عن سبب عصبي."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Which of the following is a technology or procedure whose use has become more common in medical SLP practice?",
+ opts:["Videofluoroscopy","Cardiac catheterization","Organ transplantation","Radiation therapy","Magnetic resonance spectroscopy"],
+ ans:0,
+ en:"Procedures and technology mentioned: videofluoroscopy, endoscopy, and augmentative communication technologies.",
+ ar:"المذكور: videofluoroscopy، endoscopy، وتقنيات التواصل البديل (AAC)."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Clearly defined competencies (skill- and knowledge-based) are required in procedure-based practice mainly to:",
+ opts:["Raise the salaries of clinicians","Ensure patient safety and proper interpretation","Shorten the length of hospital stays","Reduce competition from other professions","Lower the cost of insurance premiums"],
+ ans:1,
+ en:"Because procedures carry potential risk, competencies are required to ensure patient safety and the proper interpretation of results.",
+ ar:"بسبب خطورة الإجراءات لازم كفاءات (competencies) واضحة، مهارية ومعرفية، لضمان سلامة المريض وتفسير النتائج صح."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"In ASHA's 2002 report on SLP practice in health care settings, what percentage of practitioners' time was spent treating dysphagia?",
+ opts:["5%","12%","21%","31%","45%"],
+ ans:3,
+ en:"31% of time went to treating dysphagia, and over 50% to cognitive and language disabilities.",
+ ar:"31% من وقت الأخصائيين للبلع (dysphagia)، وأكثر من 50% للإعاقات المعرفية واللغوية."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Which statement about the 2002 ASHA survey is correct?",
+ opts:["31% of practitioners received regular AAC referrals","Less than 2% reported difficulty hiring SLPs","66% of practitioners received regular AAC referrals","69% of respondents used SLP assistants","45% of time was spent treating dysphagia"],
+ ans:2,
+ en:"Facts: 66% got regular AAC referrals; 45% trained/supervised students and fellows; under 2% used SLP assistants; 69% had difficulty hiring; 31% of time on dysphagia.",
+ ar:"66% تحويلات AAC، 45% تدريب طلاب وfellows، أقل من 2% بيستخدموا مساعدين، 69% صعوبة توظيف، 31% بلع."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"What percentage of respondents reported difficulty in hiring qualified SLPs for their setting?",
+ opts:["Less than 2%","31%","45%","66%","69%"],
+ ans:4,
+ en:"69% reported difficulty hiring qualified SLPs. Do not confuse it with 66% (AAC referrals).",
+ ar:"69% صعوبة في توظيف أخصائيين مؤهلين. انتبه: 66% = تحويلات AAC. القاعدة: 69 = Hiring."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Consultative practice in medical SLP is characterized by:",
+ opts:["Long-term rehabilitation programs for stable patients","Intensive short-term interventions, with or without direct treatment","Fixed evaluation protocols applied to every patient","Treatment delivered mainly by therapy assistants","Group therapy sessions in outpatient clinics"],
+ ans:1,
+ en:"Consultation = intensive short-term interventions that may or may not include direct treatment; it evolved mainly in acute care for patients hospitalized a short time.",
+ ar:"الممارسة الاستشارية: تدخلات مكثفة وقصيرة المدى، مع علاج مباشر أو بدونه، ونشأت أساساً في الرعاية الحادة."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Instead of following standard evaluation and treatment protocols, consultative practice emphasizes:",
+ opts:["Daily therapy until maximum recovery","Training of clinical fellows and students","Answering the physician's referral question","Marketing services to referral sources","Development of new instruments"],
+ ans:2,
+ en:"It emphasizes answering the referral question posed by the physician, monitoring communication and swallowing status, patient and family education, and discharge planning.",
+ ar:"التركيز على الإجابة عن سؤال الطبيب المحوّل (referral question) ومراقبة الحالة وتثقيف المريض والأسرة وتخطيط الخروج."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Ethical practice, as described in Chapter 1, includes all of the following EXCEPT:",
+ opts:["Accepting any procedure the employer requests","Avoiding misrepresentation of services","Performing only activities one is qualified for","Adhering to preferred practice patterns","Providing service in the patient's best interest"],
+ ans:0,
+ en:"Ethical practice = avoiding misrepresentation, doing only what one is qualified (certified, competent) to do, following preferred practice patterns, and serving the patient's best interest. Swallowing is the most visible area for ethical issues.",
+ ar:"الممارسة الأخلاقية: عدم تحريف الخدمات، ممارسة اللي أنت مؤهل له فقط، اتباع preferred practice patterns، ومصلحة المريض. البلع أكثر مجال تظهر فيه المشاكل الأخلاقية."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Interprofessional conflicts over «turf,» competence, or perceived power increase in frequency when:",
+ opts:["Salaries are raised across the hospital","New graduates enter the workforce","Patients demand more services","Teams are formed to deliver care","The setting calls for reduced resource use"],
+ ans:4,
+ en:"Turf conflicts increase when the practice environment calls for reductions in resource utilization. Team models help but must not replace specialized skills.",
+ ar:"صراع النفوذ (turf) بيزيد لما البيئة تطلب تقليل استخدام الموارد، ونماذج الفريق ما بتلغي الحاجة للمهارات المتخصصة."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Which payment arrangement does the chapter mention as extending beyond the traditional fee-for-service model?",
+ opts:["Grant funding","Self-pay","Volunteer care","Capitation","Tax credits"],
+ ans:3,
+ en:"New funding methods, which include capitation arrangements, extend beyond fee-for-service. Protocols now decide who gets service, so SLPs must maintain relationships with referral sources (including insurers) and justify their services and costs.",
+ ar:"طرق التمويل الجديدة (منها capitation) تجاوزت نظام fee-for-service. وبالتالي لازم الأخصائي يحافظ على علاقته مع جهات التحويل (حتى شركات التأمين) ويبرر خدماته وتكاليفها."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"The first suggestion offered to medical SLPs in the conclusion is to consider ______ a professional mandate for survival.",
+ opts:["Clinical research","Continuing education","Board certification","Student supervision","Service marketing"],
+ ans:1,
+ en:"Suggestion 1: continuing education is a professional mandate for survival. The five suggestions: (1) continuing education, (2) know and maintain high standards of practice, (3) establish familiarity with other professionals, (4) consider roles beyond existing models, (5) professional involvement.",
+ ar:"الاقتراح الأول: التعليم المستمر ضرورة للبقاء. الخمسة: CE، standards، familiarity مع المهن الثانية، roles جديدة، involvement."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"CARF and JCAHO, listed among resources for maintaining high standards of practice, are:",
+ opts:["ASHA specialty boards","ASHA interest divisions","Accrediting bodies","Insurance carriers","Professional journals"],
+ ans:2,
+ en:"CARF = Commission on Accreditation of Rehabilitation Facilities; JCAHO = Joint Commission on Accreditation of Healthcare Organizations. Both are accrediting bodies (alongside ASHA, the Standards Council, the Professional Services Board and ANCDS).",
+ ar:"CARF و JCAHO جهات اعتماد (accrediting bodies): الأولى للمنشآت التأهيلية والثانية لمؤسسات الرعاية الصحية."},
+
+{part:"Part 1 · Scope of Medical SLP",
+ q:"Suggestion 4 («consider roles and responsibilities beyond existing models») says that expected growth in health care will be in areas such as:",
+ opts:["Preventive care, consultation, and primary care","Hospital administration, billing, and coding","Surgery, drug therapy, and imaging","School screening, tutoring, and counseling","Private research, publishing, and teaching"],
+ ans:0,
+ en:"SLPs are often classified as rehabilitation professionals, but growth is expected in preventive care, consultation, and collaboration in acute and primary care.",
+ ar:"الأخصائيين مصنفين كمهنيين تأهيل، بس النمو المتوقع بالرعاية الوقائية والاستشارات والتعاون بالرعاية الحادة والأولية."},
+
+/* ================= PART 2 ================= */
+
+{part:"Part 2 · Medical Ethics",
+ q:"According to Beauchamp and Childress (1989), one is guided toward resolving moral problems by:",
+ opts:["Applying moral principles to the individual case","Following the strictest hospital policy","Voting among the members of the team","Referring each dilemma to a court","Accepting the senior physician's opinion"],
+ ans:0,
+ en:"It is through examining moral principles and determining how they apply to individual cases that one is guided in discussion and eventual resolution.",
+ ar:"بنوصل لحل المشاكل الأخلاقية عن طريق فحص المبادئ الأخلاقية وتطبيقها على كل حالة لحالها."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"ASHA's Code of Ethics is focused toward:",
+ opts:["Increasing the earning power of clinicians","Limiting the number of new practitioners","Standardizing billing practices in hospitals","Promoting the adoption of new technology","Preserving the highest standards of integrity"],
+ ans:4,
+ en:"The Code is focused toward «preserving the highest standards of integrity and ethical principles»; it protects patients and secures quality clinical service.",
+ ar:"كود الأخلاقيات عند ASHA هدفه الحفاظ على أعلى معايير النزاهة والمبادئ الأخلاقية، وحماية المرضى وضمان جودة الخدمة."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"The principles and rules of ASHA's Code of Ethics relate to the SLP's responsibilities to:",
+ opts:["Employers, insurers, and the government","Colleagues, supervisors, and students only","Physicians, nurses, and administrators","Patients, the public, and the conduct of research","Families, lawyers, and judges"],
+ ans:3,
+ en:"They relate to responsibilities to patients, to the public in general, and to the conduct of research.",
+ ar:"مسؤوليات الأخصائي تجاه المرضى، والمجتمع، وإجراء الأبحاث. القاعدة: Patients – Public – Research."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Standard III-F of the ASHA Standards for the Certificate of Clinical Competence requires the applicant to demonstrate knowledge of:",
+ opts:["Videofluoroscopic techniques","Standards of ethical conduct","Reimbursement regulations","Supervision of clinical fellows","Clinic management"],
+ ans:1,
+ en:"The applicant must demonstrate knowledge of standards of ethical conduct, and all SLPs should review and discuss ASHA's Principles and Rules of Ethics.",
+ ar:"Standard III-F بيشترط على المتقدم يثبت معرفته بمعايير السلوك الأخلاقي."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"The four most commonly discussed principles of medical ethics are:",
+ opts:["Autonomy, veracity, fidelity, and justice","Beneficence, confidentiality, fidelity, and veracity","Autonomy, confidentiality, beneficence, and fidelity","Justice, fidelity, nonmaleficence, and veracity","Autonomy, beneficence, nonmaleficence, and justice"],
+ ans:4,
+ en:"Autonomy, beneficence, nonmaleficence, and justice are the commonly discussed principles.",
+ ar:"الأربعة الأشهر: autonomy, beneficence, nonmaleficence, justice."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"The three additional principles that are important to the patient–professional relationship are:",
+ opts:["Veracity, confidentiality, and fidelity","Autonomy, justice, and fidelity","Veracity, justice, and autonomy","Confidentiality, justice, and beneficence","Fidelity, nonmaleficence, and autonomy"],
+ ans:0,
+ en:"Veracity, confidentiality, and fidelity are the three additional principles.",
+ ar:"الثلاثة الإضافية: veracity (الصدق)، confidentiality (السرية)، fidelity (الوفاء). المجموع 4 + 3 = 7 مبادئ."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"The principle of autonomy refers to:",
+ opts:["The duty to do good for others","The duty to avoid harming others","The fair distribution of services","The right to self-determination","The duty to keep promises"],
+ ans:3,
+ en:"Autonomy is the right of individuals to self-determination: they choose their own course of action and make decisions concerning their own fate.",
+ ar:"الاستقلالية = حق الفرد في تقرير مصيره واختيار مسار حياته بنفسه."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"A person who is influenced or controlled by others because of diminished competence (e.g., dementia) is considered to have:",
+ opts:["Absolute autonomy","Increased beneficence","Diminished autonomy","Greater fidelity","Unlimited justice"],
+ ans:2,
+ en:"Diminished competence means diminished autonomy. SLPs often treat patients whose autonomy is reduced by diminished competence (e.g., early dementia with Parkinson's disease).",
+ ar:"نقص الكفاءة (مثل الخرف) = نقص بالاستقلالية (diminished autonomy)."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"In recent years, clinical medicine has shifted away from a paternalistic attitude toward:",
+ opts:["Limiting patients' access to information","Making decisions on behalf of the family","Following hospital policy in all cases","Deferring to the most senior physician","Respecting patients' own decisions"],
+ ans:4,
+ en:"Practice moved from making decisions for patients (paternalism) to respecting their autonomy to make decisions for themselves.",
+ ar:"الطب انتقل من الأبوية (الطبيب بيقرر عن المريض) إلى احترام حق المريض بالقرار."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"A 42-year-old woman with severe verbal apraxia after a stroke refuses a high-tech AAC system because it «draws attention to my disability.» Which principle supports respecting her refusal?",
+ opts:["Autonomy","Justice","Fidelity","Veracity","Nonmaleficence"],
+ ans:0,
+ en:"She is educated, self-sufficient, with no cognitive deficits. Even if the SLP believes the system is in her best interest (beneficence), she has the right to decide not to invest time, money, and effort in it.",
+ ar:"هي واعية ومستقلة، فمن حقها ترفض الجهاز (autonomy) حتى لو الأخصائي شايفه لمصلحتها (beneficence)."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Beneficence, in its simplest form, means:",
+ opts:["Respecting the patient's choices","Refraining from harming the patient","Telling the patient the truth","Doing good for the patient","Distributing resources fairly"],
+ ans:3,
+ en:"Beneficence = «doing good»: furthering the optimal health interests of the patient (kindness and mercy in action).",
+ ar:"Beneficence = عمل الخير وتحقيق أفضل مصلحة صحية للمريض."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Paternalism is sometimes considered to occur whenever:",
+ opts:["Autonomy outweighs beneficence","Beneficence outweighs autonomy","Justice outweighs veracity","Fidelity outweighs confidentiality","Nonmaleficence outweighs justice"],
+ ans:1,
+ en:"Until recently the doctor «knew best» and made the beneficent decision for the patient; paternalism is sometimes considered to occur whenever beneficence outweighs autonomy.",
+ ar:"الأبوية (paternalism) = لما الـ beneficence بتتغلب على الـ autonomy."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"A patient with a progressive swallowing problem is advised to have a PEG but prefers to continue oral nutrition. According to the text, in this case:",
+ opts:["Beneficence takes precedence over autonomy","Justice takes precedence over both principles","The SLP must override the patient's decision","Fidelity requires tube placement","Autonomy takes precedence over beneficence"],
+ ans:4,
+ en:"The patient is unwilling to accept the recommendation, so autonomy takes precedence over beneficence.",
+ ar:"المريض رفض الـ PEG واختار الأكل بالفم، فالـ autonomy بتتقدم على الـ beneficence."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Nonmaleficence refers to:",
+ opts:["Doing good for others","Fair distribution of services","The noninfliction of harm on others","Honesty toward the patient","Protecting private information"],
+ ans:2,
+ en:"Nonmaleficence = the noninfliction of harm on others.",
+ ar:"Nonmaleficence = عدم إلحاق الأذى بالآخرين. القاعدة: Non = لا، malefic = ضار."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Beauchamp and Childress consider nonmaleficence distinct from beneficence because our obligations not to injure patients are:",
+ opts:["More stringent than our duty to benefit them","Less binding than our duty to be truthful","Identical to our obligations of justice","Optional when the patient disagrees","Determined only by hospital policy"],
+ ans:0,
+ en:"Obligations not to injure are distinct from, and more stringent than, responsibilities to benefit. Nonmaleficence covers both intentional harm and the risk of harm.",
+ ar:"واجب عدم الإيذاء أقوى وأشد من واجب تقديم الفائدة، وبيشمل الأذى المقصود وخطر الأذى."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Continuing oral feeding in a patient with dysphagia risks maleficence because of the risk of:",
+ opts:["Fatigue, boredom, and pain","Weight gain, edema, and nausea","Cost, delay, and discomfort","Aspiration, dehydration, and malnutrition","Allergy, infection, and fever"],
+ ans:3,
+ en:"Oral feeding risks maleficence because of aspiration, dehydration, and malnutrition.",
+ ar:"الاستمرار بالأكل بالفم فيه خطر (maleficence) بسبب الاستنشاق (aspiration)، الجفاف، وسوء التغذية."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Which theory of justice emphasizes equal access to goods (or health care)?",
+ opts:["Utilitarian","Libertarian","Paternalistic","Beneficent","Egalitarian"],
+ ans:4,
+ en:"Egalitarian = equal access; libertarian = fair procedures over outcome; utilitarian = maximize the public good.",
+ ar:"Egalitarian = وصول متساوٍ للجميع. القاعدة: Egalitarian = Equal."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Libertarian theories of justice emphasize:",
+ opts:["Equal access to all health care","Fair procedures over outcome","Maximizing the public good","Trade-offs of private and public benefit","Distribution according to need"],
+ ans:1,
+ en:"Libertarian theories emphasize invoking fair procedures over outcome.",
+ ar:"Libertarian: الأهم عدالة الإجراءات مش النتيجة."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Utilitarian theories of justice emphasize:",
+ opts:["Maximizing the public good","Equal access to care","Fair procedures over outcome","Self-determination of patients","Avoiding harm at all costs"],
+ ans:0,
+ en:"Utilitarian: maximize the public good, with trade-offs in balancing private and public benefit.",
+ ar:"Utilitarian: تعظيم المنفعة العامة وموازنة المنفعة الخاصة مع العامة."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Deciding the number of treatment sessions based on individualized factors such as severity and prognosis reflects which perspective?",
+ opts:["Egalitarian","Libertarian","Utilitarian","Paternalistic","Fiduciary"],
+ ans:2,
+ en:"The utilitarian view bases the number of sessions on individualized factors (severity, prognosis) related to potential outcome. Note: the book's box labels «the same number of sessions for every patient with a diagnosis, regardless of outcome» as libertarian, while the main text defines egalitarian as equal access.",
+ ar:"الـ utilitarian بيحدد عدد الجلسات حسب العوامل الفردية (الشدة، التوقع). تنبيه: الكتاب بالـ box سمّى «نفس العدد للجميع بغض النظر عن النتيجة» libertarian، فاحفظ الصيغتين."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"According to the text, dilemmas of justice facing SLPs keep getting worse because authorization:",
+ opts:["Increases the number of outpatient visits","Eliminates the need for documentation","Requires physicians to deliver treatment","Limits rehabilitation stays and outpatient visits","Allows unlimited treatment for each diagnosis"],
+ ans:3,
+ en:"Authorization limits stays on rehabilitation units to shorter durations and allows fewer outpatient treatment visits, forcing hard choices about how much treatment is appropriate and who to treat.",
+ ar:"الموافقات (authorization) بتقصّر مدة الإقامة بوحدات التأهيل وبتقلل زيارات العيادات الخارجية، فبتزيد معضلات العدالة."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Veracity refers to the obligation to:",
+ opts:["Keep every promise","Protect private information","Do good for the patient","Respect the patient's decisions","Be honest and not deceive"],
+ ans:4,
+ en:"Veracity = the obligation to be honest. It stems from the trust necessary between the professional and the patient.",
+ ar:"Veracity = الالتزام بالصدق وعدم خداع المريض، وبتنبع من الثقة الضرورية بين المهني والمريض."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"The principle of confidentiality implies that professionals:",
+ opts:["May not reveal confidences entrusted to them","Must share patient details with all staff","May discuss the history with any relative","Must report all history to insurers","May post patient details at the bedside"],
+ ans:0,
+ en:"Professionals may not reveal the confidences entrusted to them in the course of providing medical attention.",
+ ar:"السرية: ما بجوز الأخصائي يكشف الأسرار اللي ائتمنه عليها المريض أثناء الرعاية."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Confidentiality is often difficult to implement because:",
+ opts:["Patients refuse to share information","Many people have access to a patient's chart","Clinicians forget to document","Charts are written in code","Laws forbid writing in the chart"],
+ ans:1,
+ en:"Many people have access to the chart, and charts typically do not note what information the patient wants kept confidential versus what permission was given to disclose.",
+ ar:"صعب التطبيق لأن ناس كثير بيوصلوا لملف المريض، والملف عادة ما بيوضح شو المعلومات اللي بده المريض تظل سرية."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Fidelity implies the obligation of:",
+ opts:["Telling the truth only","Avoiding all risk","Keeping promises or agreements","Distributing resources fairly","Maximizing the public good"],
+ ans:2,
+ en:"Fidelity = the obligation of keeping promises or agreements inherent in the relationship with the patient.",
+ ar:"Fidelity = الوفاء بالوعود والاتفاقات اللي في علاقتك مع المريض."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Fidelity also refers to the clinician's implicit promise to:",
+ opts:["Continue services even when advice is refused","Discharge patients who refuse recommendations","Report noncompliant patients to relatives","Reduce visits when advice is refused","Transfer difficult patients to other clinics"],
+ ans:0,
+ en:"The clinician implicitly promises to maintain services even when the patient decides not to follow advice. The promises include being beneficent, not doing harm, telling the truth, and maintaining confidentiality.",
+ ar:"الوفاء كمان يعني وعد ضمني باستمرار الخدمة حتى لو المريض ما التزم بالنصيحة. ووعودك: خير، عدم أذى، صدق، سرية."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"A 12-year-old head-injured girl tells her SLP that her father is abusing her and begs her not to tell anyone. The ethical problem involves which principles?",
+ opts:["Justice and autonomy","Veracity and nonmaleficence","Beneficence and justice","Confidentiality and fidelity","Autonomy and nonmaleficence"],
+ ans:3,
+ en:"Confidentiality and fidelity conflict with the SLP's obligation to inform the county social service department. She had several talks with the girl until she was convinced it was important to tell someone.",
+ ar:"البنت طلبت السرية (confidentiality/fidelity) بس الأخصائية ملزمة تبلّغ الخدمات الاجتماعية. حلّتها بعدة جلسات حوار لحد ما البنت اقتنعت تحكي."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"The two major areas of functional impairment encountered by SLPs in a medical setting are:",
+ opts:["Hearing loss and vision impairment","Memory loss and mobility problems","Voice disorders and fluency disorders","Pain and sleep disorders","Communication deficits and swallowing disorders"],
+ ans:4,
+ en:"Communication deficits and swallowing disorders; these overlapping populations contain factors that can contribute to ethical dilemmas or to barriers to resolving them.",
+ ar:"عجز التواصل واضطرابات البلع، وهدول بيساهموا بنشوء المعضلات الأخلاقية أو بعرقلة حلها."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Which of the following serves as a BARRIER to ethical decision making?",
+ opts:["Clarity and access to information by the health care team","Understanding the principles of medical ethics","Acting self-defensively because of fear of blame","Available options tested and evaluated","Conflicts clearly defined"],
+ ans:2,
+ en:"Four barriers: (1) failure to accede to the principles of medical ethics, (2) strict and limiting policies or laws, (3) team communication failures, (4) acting self-defensively because of fear of blame. The other options help prevent or resolve dilemmas.",
+ ar:"العوائق الأربعة: عدم الالتزام بالمبادئ، سياسات/قوانين صارمة، فشل التواصل بالفريق، التصرف الدفاعي خوفاً من اللوم. والوضوح وتوفر المعلومات = وقاية مش عائق (سؤال الامتحان)."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"The most frequently encountered failure to accede to the principles of medical ethics concerns:",
+ opts:["Failure to accept a patient who invokes autonomy","Failure to document the patient's history","Failure to bill for services rendered","Failure to refer to a specialist","Failure to supervise assistants"],
+ ans:0,
+ en:"The most frequent problem is failure to accept a patient who invokes autonomy, e.g., a patient who previously told family they would never accept a feeding tube.",
+ ar:"الأكثر شيوعاً: عدم قبول قرار المريض اللي بيطالب باستقلاليته (مثل رفض أنبوب التغذية)."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"A patient was admitted to a skilled nursing facility whose policy prevented any syringe feeding, although he had been syringe-fed at home for 2 years without aspiration. This is an example of a barrier due to:",
+ opts:["Failure to accept autonomy","Strict and limiting policies","Team communication failure","Acting self-defensively","Emotional attachment"],
+ ans:1,
+ en:"The SNF's strict policy created the dilemma: he was losing weight and needed IVs despite a videofluoroscopic study showing no aspiration. A more carefully worded policy could have prevented it.",
+ ar:"سياسة المصحة الصارمة تسببت بالمعضلة: المريض خسر وزن واحتاج IV مع إنه ما في aspiration. سياسة أدق كانت منعتها."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Some states have laws that limit a clinician's authority to post patient care instructions at the bedside. The text says such laws:",
+ opts:["Improve communication among caregivers","Increase patients' right to autonomy","Eliminate conflict with best practice","Protect confidentiality but may jeopardize patients","Apply only to patients with dysphagia"],
+ ans:3,
+ en:"The law protects the patient's confidentiality, but it prevents the SLP from affixing feeding recommendations for caregivers (safe swallowing techniques), placing some patients in jeopardy, even when patient and family want the information posted.",
+ ar:"القانون بيحمي السرية بس بيعرّض بعض المرضى للخطر لأنه ما بنقدر نعلّق تعليمات البلع الآمن عند السرير."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Team communication failure is a barrier partly because the medium most often used for communication is:",
+ opts:["Telephone calls","Face-to-face meetings","Online discussion forums","Weekly case conferences","The medical chart"],
+ ans:4,
+ en:"The medical chart is an artificial mode of communication and a serial log, so consensus is not easily developed and complex decision making is not facilitated.",
+ ar:"الملف الطبي وسيلة تواصل «اصطناعية» وسجل متسلسل، فصعب يوصل الفريق لإجماع."},
+
+{part:"Part 2 · Medical Ethics",
+ q:"Which of the following helps prevent ethical dilemmas by improving team communication?",
+ opts:["Written notes placed in the chart only","Strict policies written for all cases","Face-to-face team meetings","Decisions made by the physician alone","Self-defensive documentation"],
+ ans:2,
+ en:"Face-to-face team meetings facilitate communication for coordinating care; clarity and access to information are essential elements in preventing ethical dilemmas.",
+ ar:"الاجتماعات وجهاً لوجه بتسهّل التواصل لتنسيق الرعاية؛ والوضوح وتوفر المعلومات عنصران أساسيان للوقاية من المعضلات الأخلاقية."}
+];
+
+/* =========================================================
+   أدوات
+   ========================================================= */
+const L = ['A','B','C','D','E'];
+const quizEl   = document.getElementById('quiz');
+const resultEl = document.getElementById('result');
+const timerEl  = document.getElementById('timer');
+const okEl     = document.getElementById('cnt-ok');
+const noEl     = document.getElementById('cnt-no');
+const doneEl   = document.getElementById('cnt-done');
+const totalEl  = document.getElementById('cnt-total');
+const progEl   = document.getElementById('prog');
+
+const state = { answered:0, correct:0, wrong:0, total:DATA.length, finished:false };
+let seconds = 0, tickId = null;
+
+function shuffle(a){
+  const arr = a.slice();
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+
+/* =========================================================
+   المؤقت
+   ========================================================= */
+function startTimer(){
+  clearInterval(tickId);
+  seconds = 0;
+  timerEl.textContent = '00:00';
+  tickId = setInterval(() => {
+    seconds++;
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    timerEl.textContent = pad2(m) + ':' + pad2(s);
+  }, 1000);
+}
+
+/* =========================================================
+   بناء بطاقة سؤال
+   ========================================================= */
+function makeCard(item, index){
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const optOrder   = shuffle([...Array(item.opts.length).keys()]);
+  const correctPos = optOrder.indexOf(item.ans);
+
+  card.innerHTML =
+    '<div class="card-top">' +
+      '<span class="num">' + pad2(index + 1) + '</span>' +
+      '<span class="tag">' + item.part + '</span>' +
+    '</div>' +
+    '<h3 class="qtext">' + item.q + '</h3>' +
+    '<div class="opts"></div>' +
+    '<div class="fb" hidden>' +
+      '<div class="fb-head"></div>' +
+      '<div class="fb-body">' +
+        '<p class="en"><b>EN</b>' + item.en + '</p>' +
+        '<p class="ar"><b>AR</b>' + item.ar + '</p>' +
+      '</div>' +
+    '</div>';
+
+  const optsEl = card.querySelector('.opts');
+  optOrder.forEach((origIndex, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.dataset.orig = origIndex;
+    b.innerHTML =
+      '<span class="letter">' + L[k] + '</span>' +
+      '<span class="otext">' + item.opts[origIndex] + '</span>';
+    optsEl.appendChild(b);
+  });
+
+  card._meta = { item, correctPos };
+  return card;
+}
+
+/* =========================================================
+   بناء الاختبار
+   ========================================================= */
+function build(){
+  quizEl.innerHTML = '';
+  resultEl.hidden = true;
+  resultEl.innerHTML = '';
+  state.answered = 0; state.correct = 0; state.wrong = 0; state.finished = false;
+
+  const order = shuffle([...Array(DATA.length).keys()]);
+  order.forEach((qi, i) => quizEl.appendChild(makeCard(DATA[qi], i)));
+
+  totalEl.textContent = DATA.length;
+  updateStats();
+  startTimer();
+}
+
+/* =========================================================
+   الإجابة
+   ========================================================= */
+quizEl.addEventListener('click', e => {
+  const btn = e.target.closest('.opt');
+  if(!btn || btn.disabled) return;
+  handleAnswer(btn.closest('.card'), btn);
+});
+
+function handleAnswer(card, btn){
+  const { item, correctPos } = card._meta;
+  const isCorrect = Number(btn.dataset.orig) === item.ans;
+  const opts = card.querySelectorAll('.opt');
+
+  opts.forEach(b => {
+    b.disabled = true;
+    if(Number(b.dataset.orig) === item.ans) b.classList.add('correct');
+  });
+  if(!isCorrect) btn.classList.add('wrong');
+
+  const fb = card.querySelector('.fb');
+  fb.hidden = false;
+  fb.classList.add(isCorrect ? 'ok' : 'no');
+  fb.querySelector('.fb-head').innerHTML = isCorrect
+    ? '<svg class="ic"><use href="#i-check"/></svg><span>إجابة صحيحة</span>'
+    : '<svg class="ic"><use href="#i-x"/></svg><span>إجابة خاطئة — الإجابة الصحيحة هي ' +
+      L[correctPos] + '. ' + item.opts[item.ans] + '</span>';
+
+  card.classList.add('answered');
+  if(isCorrect) state.correct++; else state.wrong++;
+  state.answered++;
+
+  updateStats();
+  if(state.answered === state.total) finish();
+}
+
+function updateStats(){
+  okEl.textContent = state.correct;
+  noEl.textContent = state.wrong;
+  doneEl.textContent = state.answered;
+  progEl.style.width = (state.answered / state.total * 100) + '%';
+}
+
+/* =========================================================
+   النتيجة النهائية
+   ========================================================= */
+function finish(){
+  state.finished = true;
+  clearInterval(tickId);
+
+  const pct = Math.round((state.correct / state.total) * 100);
+  const m = Math.floor(seconds / 60), s = seconds % 60;
+
+  let msg = 'استمر بالمراجعة — ركّز على عوائق القرار الأخلاقي وأرقام ASHA 2002.';
+  if(pct >= 90) msg = 'ممتاز — مستواك مطمئن جداً لهذا الجزء.';
+  else if(pct >= 75) msg = 'جيد جداً — باقي تثبيت بعض التفاصيل الصغيرة.';
+  else if(pct >= 60) msg = 'مقبول — راجع المبادئ الأخلاقية والنظريات مرة أخرى.';
+
+  resultEl.innerHTML =
+    '<div class="r-ic"><svg class="ic"><use href="#i-trophy"/></svg></div>' +
+    '<h2>العلامة النهائية</h2>' +
+    '<div class="grade">' + pct + '<small>%</small></div>' +
+    '<p class="r-sub">' + msg + '</p>' +
+    '<div class="r-stats">' +
+      '<div class="r-stat"><b>' + state.correct + '</b><span>إجابة صحيحة</span></div>' +
+      '<div class="r-stat"><b>' + state.wrong + '</b><span>إجابة خاطئة</span></div>' +
+      '<div class="r-stat"><b>' + state.total + '</b><span>مجموع الأسئلة</span></div>' +
+      '<div class="r-stat"><b>' + pad2(m) + ':' + pad2(s) + '</b><span>الوقت المستغرق</span></div>' +
+    '</div>' +
+    '<button class="btn-restart" id="restart2">' +
+      '<svg class="ic sm"><use href="#i-refresh"/></svg> إعادة الاختبار بترتيب جديد' +
+    '</button>';
+  resultEl.hidden = false;
+
+  document.getElementById('restart2').addEventListener('click', () => {
+    build();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* =========================================================
+   إعادة التشغيل
+   ========================================================= */
+document.getElementById('restart').addEventListener('click', () => {
+  build();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* =========================================================
+   بدء
+   ========================================================= */
+build();
+</script>
+</body>
+</html>
